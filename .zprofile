@@ -36,3 +36,7 @@ export XDG_DATA_DIRS="$HOME/.local/share/flatpak/exports/share:/var/lib/flatpak/
 export EDITOR="nvim"
 
 export PATH="$XDG_CONFIG_HOME/shell/scripts:$PATH"
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/gpaul/.local/bin:$PATH"

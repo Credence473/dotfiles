@@ -8,3 +8,7 @@ fi
 # User specific environment and startup programs
 
 . "$HOME/.local/share/../bin/env"
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/gpaul/.local/bin:$PATH"
