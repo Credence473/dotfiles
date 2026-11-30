@@ -21,4 +21,4 @@ df='df -h' \
 du='du -h' \
 dus='du -sh *' \
 path='echo "$PATH" | tr ":" "\n"' \
-
+open="xdg-open" \
