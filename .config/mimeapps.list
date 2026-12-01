@@ -1,0 +1,108 @@
+[Default Applications]
+# Web & Links
+x-scheme-handler/http=brave-browser.desktop
+x-scheme-handler/https=brave-browser.desktop
+x-scheme-handler/about=brave-browser.desktop
+x-scheme-handler/unknown=brave-browser.desktop
+x-scheme-handler/webcal=brave-browser.desktop
+text/html=brave-browser.desktop
+application/xhtml+xml=brave-browser.desktop
+
+# File Manager & Custom Handlers
+inode/directory=dev.noctalia.dev.noctalia.luciole.desktop
+x-scheme-handler/stirlingpdf=Stirling-PDF-handler.desktop
+
+# Documents & Markdown
+application/pdf=org.gnome.Papers.desktop
+text/markdown=okularApplication_md.desktop
+text/x-markdown=okularApplication_md.desktop
+
+# Plain Text, Code & Data
+text/plain=org.gnome.TextEditor.desktop
+text/x-python=org.gnome.TextEditor.desktop
+text/x-script.python=org.gnome.TextEditor.desktop
+text/x-shellscript=org.gnome.TextEditor.desktop
+text/x-tex=org.gnome.TextEditor.desktop
+text/x-bibtex=org.gnome.TextEditor.desktop
+text/x-csrc=org.gnome.TextEditor.desktop
+text/x-c++src=org.gnome.TextEditor.desktop
+text/csv=org.gnome.TextEditor.desktop
+text/tab-separated-values=org.gnome.TextEditor.desktop
+text/xml=org.gnome.TextEditor.desktop
+application/json=org.gnome.TextEditor.desktop
+application/x-yaml=org.gnome.TextEditor.desktop
+application/toml=org.gnome.TextEditor.desktop
+
+# Office Documents (OnlyOffice)
+application/msword=org.onlyoffice.desktopeditors.desktop
+application/vnd.openxmlformats-officedocument.wordprocessingml.document=org.onlyoffice.desktopeditors.desktop
+application/vnd.oasis.opendocument.text=org.onlyoffice.desktopeditors.desktop
+application/rtf=org.onlyoffice.desktopeditors.desktop
+application/vnd.ms-excel=org.onlyoffice.desktopeditors.desktop
+application/vnd.openxmlformats-officedocument.spreadsheetml.sheet=org.onlyoffice.desktopeditors.desktop
+application/vnd.oasis.opendocument.spreadsheet=org.onlyoffice.desktopeditors.desktop
+application/vnd.ms-powerpoint=org.onlyoffice.desktopeditors.desktop
+application/vnd.openxmlformats-officedocument.presentationml.presentation=org.onlyoffice.desktopeditors.desktop
+application/vnd.oasis.opendocument.presentation=org.onlyoffice.desktopeditors.desktop
+
+# Images (Loupe)
+image/jpeg=org.gnome.Loupe.desktop
+image/png=org.gnome.Loupe.desktop
+image/webp=org.gnome.Loupe.desktop
+image/gif=org.gnome.Loupe.desktop
+image/svg+xml=org.gnome.Loupe.desktop
+image/avif=org.gnome.Loupe.desktop
+image/heif=org.gnome.Loupe.desktop
+image/heic=org.gnome.Loupe.desktop
+image/tiff=org.gnome.Loupe.desktop
+image/bmp=org.gnome.Loupe.desktop
+image/x-icon=org.gnome.Loupe.desktop
+
+# Video & Audio (mpv)
+video/mp4=mpv.desktop
+video/x-matroska=mpv.desktop
+video/webm=mpv.desktop
+video/quicktime=mpv.desktop
+video/x-msvideo=mpv.desktop
+video/mpeg=mpv.desktop
+video/ogg=mpv.desktop
+video/mp2t=mpv.desktop
+audio/mpeg=mpv.desktop
+audio/flac=mpv.desktop
+audio/ogg=mpv.desktop
+audio/x-vorbis+ogg=mpv.desktop
+audio/x-opus+ogg=mpv.desktop
+audio/wav=mpv.desktop
+audio/x-wav=mpv.desktop
+audio/mp4=mpv.desktop
+audio/aac=mpv.desktop
+audio/x-m4a=mpv.desktop
+
+# Archives (Luciole)
+application/zip=dev.noctalia.luciole.desktop
+application/x-tar=dev.noctalia.luciole.desktop
+application/gzip=dev.noctalia.luciole.desktop
+application/x-compressed-tar=dev.noctalia.luciole.desktop
+application/x-bzip2=dev.noctalia.luciole.desktop
+application/x-bzip-compressed-tar=dev.noctalia.luciole.desktop
+application/x-xz=dev.noctalia.luciole.desktop
+application/x-xz-compressed-tar=dev.noctalia.luciole.desktop
+application/zstd=dev.noctalia.luciole.desktop
+application/x-zstd-compressed-tar=dev.noctalia.luciole.desktop
+application/x-7z-compressed=dev.noctalia.luciole.desktop
+application/vnd.rar=dev.noctalia.luciole.desktop
+application/x-rar=dev.noctalia.luciole.desktop
+
+# Email & Calendar Invites (Thunderbird)
+x-scheme-handler/mailto=net.thunderbird.Thunderbird.desktop
+message/rfc822=net.thunderbird.Thunderbird.desktop
+application/x-extension-eml=net.thunderbird.Thunderbird.desktop
+text/calendar=net.thunderbird.Thunderbird.desktop
+
+# Torrents (qBittorrent)
+application/x-bittorrent=org.qbittorrent.qBittorrent.desktop
+x-scheme-handler/magnet=org.qbittorrent.qBittorrent.desktop
+
+[Added Associations]
+text/plain=org.gnome.TextEditor.desktop;
+text/markdown=okularApplication_md.desktop;
