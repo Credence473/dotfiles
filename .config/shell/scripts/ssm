@@ -1,0 +1,75 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Define your mounts here: ["short_name"]="remote_target|local_mount_point"
+declare -A MOUNTS=(
+	["gvdata"]="gvraid:/data/user|$HOME/mounts/gvdata"
+	["gvraid"]="gvraid:|$HOME/mounts/gvraid"
+	["tycho"]="tycho:|$HOME/mounts/tycho"
+)
+
+SSHFS_OPTS="reconnect,ServerAliveInterval=15,follow_symlinks"
+
+# Determine action based on the name used to call the script
+SCRIPT_NAME="$(basename "$0")"
+if [[ "$SCRIPT_NAME" == "ssm" ]]; then
+	ACTION="mount"
+elif [[ "$SCRIPT_NAME" == "ssu" ]]; then
+	ACTION="unmount"
+fi
+
+do_mount() {
+	local name="$1"
+	local entry="${MOUNTS[$name]}"
+	local remote="${entry%%|*}"
+	local local_dir="${entry##*|}"
+
+	if mountpoint -q "$local_dir"; then
+		echo "[$name] Already mounted at $local_dir"
+		return 0
+	fi
+
+	mkdir -p "$local_dir"
+	echo "[$name] Mounting $remote -> $local_dir..."
+	sshfs -o "$SSHFS_OPTS" "$remote" "$local_dir"
+}
+
+do_unmount() {
+	local name="$1"
+	local entry="${MOUNTS[$name]}"
+	local local_dir="${entry##*|}"
+
+	if ! mountpoint -q "$local_dir"; then
+		echo "[$name] Not currently mounted"
+		return 0
+	fi
+
+	echo "[$name] Unmounting $local_dir..."
+	fusermount3 -u "$local_dir"
+}
+
+# Handle arguments
+if [[ $# -eq 0 ]]; then
+	# No argument: apply action to all configured entries
+	for name in "${!MOUNTS[@]}"; do
+		if [[ "$ACTION" == "mount" ]]; then
+			do_mount "$name"
+		elif [[ "$ACTION" == "unmount" ]]; then
+			do_unmount "$name"
+		fi
+	done
+else
+	# Argument provided: validate and apply to the specified entry
+	TARGET="$1"
+	if [[ -z "${MOUNTS[$TARGET]+_}" ]]; then
+		echo "Error: Unknown target '$TARGET'." >&2
+		echo "Available targets: ${!MOUNTS[*]}" >&2
+		exit 1
+	fi
+
+	if [[ "$ACTION" == "mount" ]]; then
+		do_mount "$TARGET"
+	else
+		do_unmount "$TARGET"
+	fi
+fi
