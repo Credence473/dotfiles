@@ -103,6 +103,9 @@ text/calendar=net.thunderbird.Thunderbird.desktop
 application/x-bittorrent=org.qbittorrent.qBittorrent.desktop
 x-scheme-handler/magnet=org.qbittorrent.qBittorrent.desktop
 
+#Miscellaneous
+application/fits=QFitsView.desktop
+
 [Added Associations]
 text/plain=org.gnome.TextEditor.desktop;
 text/markdown=okularApplication_md.desktop;
