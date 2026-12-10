@@ -216,7 +216,6 @@ disable_while_typing = true
 "Mod+Return" = { action = "spawn kitty", repeat = false }
 "Mod+T" = { action = "spawn kitten quick-access-terminal", repeat = false }
 "Mod" = "spawn noctalia msg panel-toggle launcher"
-"Super+Shift+F23" = "spawn noctalia msg panel-toggle launcher"
 "Mod+E" = { action = "spawn luciole", repeat = false }
 "Mod+B" = { action = "spawn brave-browser", repeat = false }
 "Mod+Shift+S" = { action = "spawn noctalia msg settings-toggle", allow_when_locked = true, repeat = false }
@@ -228,6 +227,14 @@ disable_while_typing = true
 "Mod+Print" = "spawn noctalia msg screenshot-fullscreen"
 "Mod+Alt+V" = "spawn noctalia msg panel-toggle clipboard"
 "Mod+Alt+L" = "spawn noctalia msg session lock"
+
+
+#app submap
+"Super+Shift+F23" = { action = "submap ai", repeat = false }
+"submap[ai],M" = { action = "spawn thunderbird", submap = "reset" }
+"submap[ai],K" = { action = "spawn kitty", submap = "reset" }
+"submap[ai],P" = { action = "spawn noctalia msg panel-toggle session", submap = "reset" }
+"submap[ai],Escape" = "submap reset"
 
 # Audio, media, and brightness keys
 "XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
@@ -441,6 +448,11 @@ default_pinned = true
 [[window_rule]]
 match.app_id = "brave-browser"
 default_maximize = true
+
+[[window_rule]]
+match.app_id = "^brave.*$"
+match.title = "^Bitwarden$"
+default_scrolling_extent = 0.25
 
 [[window_rule]]
 match.app_id = "thunderbird"
