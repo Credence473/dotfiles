@@ -17,8 +17,7 @@
 # files = ["/usr/share/umbriel/effects/border/audio/effect.toml"]
 
 [include.optional]
-files = ["cursor.toml", "noctalia.toml"]
-
+files = ["cursor.toml", "noctalia-shaders.toml", "noctalia.toml"]
 
 
 [environment]
